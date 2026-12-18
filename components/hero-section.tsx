@@ -249,7 +249,7 @@ export function HeroSection() {
               href="#quote"
               className="inline-flex items-center gap-2 rounded-full bg-[#ffffff] px-6 py-3 text-[18px] font-bold uppercase tracking-wider text-[#1a2e0d] transition-all hover:bg-[#f0f0ec] hover:shadow-lg"
             >
-              Choose Our $35K FLAT package
+              Choose Our $15.5K FLAT package
             </a>
           </div>
         </div>
