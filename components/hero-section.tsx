@@ -111,7 +111,20 @@ export function HeroSection() {
 
   async function handleNext() {
     if (isLastStep) {
-      // Build payload from all answers
+      if (submitted || !canProceed()) return
+
+      // Fire the Lead event immediately on a valid submission so it is not
+      // lost if the webhook is slow or the user leaves the page
+      if (typeof window !== "undefined" && typeof window.fbq === "function") {
+        window.fbq("track", "Lead", {
+          content_name: "Free Quote Request",
+          value: 0,
+          currency: "USD",
+        })
+      }
+
+      setSubmitted(true)
+
       const payload = {
         name: textInputs.name,
         email: textInputs.email,
@@ -124,21 +137,11 @@ export function HeroSection() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
+          keepalive: true,
         })
       } catch {
         // Still show thank-you even if webhook fails
       }
-
-      // Fire Facebook Pixel Lead event
-      if (typeof window !== "undefined" && typeof window.fbq === "function") {
-        window.fbq("track", "Lead", {
-          content_name: "Free Quote Request",
-          value: 0,
-          currency: "USD",
-        })
-      }
-
-      setSubmitted(true)
       return
     }
     if (canProceed()) {
