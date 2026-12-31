@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react"
 import { ChevronLeft, ChevronRight, Star } from "lucide-react"
+import { EditorialCarousel } from "@/components/editorial-carousel"
 
 function GoogleIcon({ className }: { className?: string }) {
   return (
@@ -57,7 +58,15 @@ const testimonials = [
   },
 ]
 
-export function TestimonialsSection() {
+export function TestimonialsSection({
+  useSystemUiKicker = false,
+  largeKicker = false,
+  editorial = false,
+}: {
+  useSystemUiKicker?: boolean
+  largeKicker?: boolean
+  editorial?: boolean
+}) {
   const [current, setCurrent] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const itemsPerView = 1
@@ -73,19 +82,43 @@ export function TestimonialsSection() {
   }, [maxIndex])
 
   useEffect(() => {
-    if (!isAutoPlaying) return
+    if (!isAutoPlaying || editorial) return
     const timer = setInterval(goNext, 5000)
     return () => clearInterval(timer)
-  }, [isAutoPlaying, goNext])
+  }, [isAutoPlaying, editorial, goNext])
+
+  if (editorial) {
+    return (
+      <section id="testimonials" className="border-t border-border" style={{ paddingTop: "32px" }}>
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="text-center">
+            <p className="ed-eyebrow" style={{ fontSize: "16px" }}>&mdash; Testimonials &mdash;</p>
+            <h2 className="ed-heading mt-6">What our clients say</h2>
+          </div>
+
+          <EditorialCarousel label="Client reviews" className="mx-auto mt-20 max-w-[720px]">
+            {testimonials.map((t) => (
+              <article key={t.name} className="px-2 text-center">
+                <blockquote className="font-[family-name:var(--v-font-display)] text-[22px] font-normal italic leading-[1.6] text-foreground">
+                  {t.text}
+                </blockquote>
+                <p className="mt-6 text-[12px] uppercase tracking-[0.15em] text-highlight">{t.name}</p>
+              </article>
+            ))}
+          </EditorialCarousel>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section id="testimonials" className="bg-background py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center">
-          <p className="text-[14px] font-semibold uppercase tracking-[0.18em] text-[#2d5016]">
+          <p className={`${largeKicker ? "text-[16px]" : "text-[14px]"} font-semibold uppercase tracking-[0.18em] text-brand-dark`} style={useSystemUiKicker ? { fontFamily: "system-ui" } : undefined}>
             Client Reviews
           </p>
-          <h2 className="mt-3 font-[family-name:var(--font-poppins)] font-extrabold leading-tight text-foreground lg:text-[36px] text-balance">
+          <h2 className="mt-3 font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] font-extrabold leading-tight text-foreground lg:text-[36px] text-balance">
             <span className="font-light text-[30px]">What our</span>{" "}
             <span className="font-extrabold text-[30px]">clients say.</span>
           </h2>
@@ -107,7 +140,7 @@ export function TestimonialsSection() {
                   key={i}
                   className="w-full flex-shrink-0 px-2"
                 >
-                  <div className="mx-auto max-w-2xl rounded-2xl bg-[#f7f5f0] p-7">
+                  <div className="mx-auto max-w-2xl rounded-2xl bg-surface p-7">
                     {/* Stars */}
                     <div className="flex gap-0.5">
                       {[...Array(5)].map((_, si) => (
@@ -123,7 +156,7 @@ export function TestimonialsSection() {
                     {/* Name + Google */}
                     <div className="mt-5 flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2d5016] text-xs font-bold text-[#ffffff]">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-on-brand">
                           {t.name.charAt(0)}
                         </div>
                         <span className="text-[20px] font-semibold text-foreground">{t.name}</span>
@@ -139,14 +172,14 @@ export function TestimonialsSection() {
           {/* Nav Arrows */}
           <button
             onClick={goPrev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 flex h-9 w-9 items-center justify-center rounded-full bg-background shadow-sm border border-border/60 text-foreground transition-colors hover:border-[#2d5016]/30"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 flex h-9 w-9 items-center justify-center rounded-full bg-background shadow-sm border border-border/60 text-foreground transition-colors hover:border-brand/30"
             aria-label="Previous testimonial"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
           <button
             onClick={goNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 flex h-9 w-9 items-center justify-center rounded-full bg-background shadow-sm border border-border/60 text-foreground transition-colors hover:border-[#2d5016]/30"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 flex h-9 w-9 items-center justify-center rounded-full bg-background shadow-sm border border-border/60 text-foreground transition-colors hover:border-brand/30"
             aria-label="Next testimonial"
           >
             <ChevronRight className="h-4 w-4" />
@@ -159,7 +192,7 @@ export function TestimonialsSection() {
                 key={i}
                 onClick={() => setCurrent(i)}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === current ? "w-5 bg-[#2d5016]" : "w-1.5 bg-[#2d5016]/20"
+                  i === current ? "w-5 bg-brand" : "w-1.5 bg-brand/20"
                 }`}
                 aria-label={`Go to testimonial ${i + 1}`}
               />

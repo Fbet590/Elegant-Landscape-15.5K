@@ -1,9 +1,12 @@
 import Link from "next/link"
 
+export function Footer({ editorial = false }: { editorial?: boolean }) {
+  if (editorial) {
+    return <footer style={{ paddingTop: "35px", paddingBottom: 0 }} />
+  }
 
-export function Footer() {
   return (
-    <footer className="bg-[#f7f5f0] border-t border-border/50 py-10">
+    <footer className="bg-surface border-t border-border/50 py-10">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col items-center gap-4">
           {/* Logo */}
@@ -11,6 +14,7 @@ export function Footer() {
             src="/images/elegant-landscape-logo.jpg"
             alt="Elegant Landscape Inc."
             className="h-12 w-auto object-contain opacity-80"
+            style={{ mixBlendMode: "var(--v-logo-blend)" as React.CSSProperties["mixBlendMode"] }}
           />
 
           <div className="flex items-center gap-4">
