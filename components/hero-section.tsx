@@ -307,7 +307,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
             {!variant.editorial && (
               <a
                 href="#quote"
-                className={cn("inline-flex items-center gap-2 rounded-[var(--v-cta-radius)] bg-cta px-6 py-3 text-[18px] font-bold uppercase tracking-wider text-[#ffffff] transition-all hover:brightness-95 hover:shadow-lg", hero.ctaClassName)}
+                className={cn("inline-flex items-center gap-2 rounded-[var(--v-cta-radius)] bg-cta px-6 py-3 text-[18px] font-bold uppercase tracking-wider text-[#000000] transition-all hover:brightness-95 hover:shadow-lg", hero.ctaClassName)}
               >
                 {hero.cta}
               </a>
